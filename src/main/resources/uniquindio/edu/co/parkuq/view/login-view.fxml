@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane xmlns:fx="http://javafx.com/fxml"
+           fx:controller="uniquindio.edu.co.parkuq.viewcontroller.LoginViewController"
+           styleClass="fondo-app"
+           stylesheets="@parkuq.css"
+           prefWidth="440" prefHeight="480">
+    <VBox alignment="CENTER" spacing="14" styleClass="panel-login" maxWidth="360">
+        <padding>
+            <Insets top="28" right="32" bottom="28" left="32"/>
+        </padding>
+
+        <Label text="PARKUQ" styleClass="titulo-app"/>
+        <Label text="Sistema de Gestión de Parqueadero Inteligente" styleClass="subtitulo-app" wrapText="true" textAlignment="CENTER"/>
+        <Label text="Universidad del Quindío" styleClass="subtitulo-institucion"/>
+
+        <Separator styleClass="separador-estilo"/>
+
+        <Label text="Usuario:" styleClass="etiqueta-campo"/>
+        <TextField fx:id="txtUsuario" promptText="Ingrese su usuario" styleClass="campo-texto" prefWidth="280"/>
+
+        <Label text="Contraseña:" styleClass="etiqueta-campo"/>
+        <PasswordField fx:id="txtContrasena" promptText="Ingrese su contraseña" styleClass="campo-texto" prefWidth="280"/>
+
+        <Label text="Rol:" styleClass="etiqueta-campo"/>
+        <ComboBox fx:id="cmbRol" prefWidth="280" styleClass="combo-estilo"/>
+
+        <Button text="Ingresar" onAction="#onIngresarClick" prefWidth="280" styleClass="boton-primario"/>
+
+        <Label text="Demo: admin/admin123  |  operador/op123" styleClass="texto-ayuda" wrapText="true" textAlignment="CENTER"/>
+    </VBox>
+</StackPane>

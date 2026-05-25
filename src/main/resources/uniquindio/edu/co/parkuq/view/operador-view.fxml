@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="uniquindio.edu.co.parkuq.viewcontroller.OperadorViewController"
+            styleClass="fondo-app"
+            stylesheets="@parkuq.css"
+            prefWidth="820" prefHeight="620">
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="12" styleClass="barra-operador">
+            <Label text="ParkUq — Panel del Operador" styleClass="titulo-barra"/>
+            <Pane HBox.hgrow="ALWAYS"/>
+            <Button text="Cerrar sesión" onAction="#onCerrarSesionClick" styleClass="boton-barra"/>
+        </HBox>
+    </top>
+    <center>
+        <TabPane tabClosingPolicy="UNAVAILABLE">
+            <Tab text="Registro de Ingreso">
+                <VBox spacing="12" styleClass="panel-contenido">
+                    <Label text="Registrar ingreso de vehículo" styleClass="titulo-seccion"/>
+                    <HBox spacing="12">
+                        <VBox spacing="6" styleClass="panel-formulario">
+                            <Label text="Placa:" styleClass="etiqueta-campo"/>
+                            <TextField fx:id="txtPlacaIngreso" promptText="ABC123" prefWidth="140" styleClass="campo-texto"/>
+                        </VBox>
+                        <VBox spacing="6" styleClass="panel-formulario">
+                            <Label text="Tipo vehículo:" styleClass="etiqueta-campo"/>
+                            <ComboBox fx:id="cmbTipoIngreso" prefWidth="140" styleClass="combo-estilo"/>
+                        </VBox>
+                        <VBox spacing="6" styleClass="panel-formulario">
+                            <Label text="Nombre conductor:" styleClass="etiqueta-campo"/>
+                            <TextField fx:id="txtNombreConductor" promptText="Juan Pérez" prefWidth="140" styleClass="campo-texto"/>
+                        </VBox>
+                        <VBox spacing="6" styleClass="panel-formulario">
+                            <Label text="Identificación:" styleClass="etiqueta-campo"/>
+                            <TextField fx:id="txtIdentificacionConductor" promptText="1001" prefWidth="140" styleClass="campo-texto"/>
+                        </VBox>
+                    </HBox>
+                    <Label text="Si la identificación está registrada, se aplicará el descuento del usuario autorizado."
+                           styleClass="texto-ayuda" wrapText="true"/>
+                    <Button text="Registrar Ingreso" onAction="#onRegistrarIngresoClick" styleClass="boton-primario"/>
+                    <Label fx:id="lblResultadoIngreso" styleClass="etiqueta-exito" wrapText="true"/>
+                </VBox>
+            </Tab>
+            <Tab text="Registro de Salida">
+                <VBox spacing="12" styleClass="panel-contenido">
+                    <Label text="Registrar salida de vehículo" styleClass="titulo-seccion"/>
+                    <HBox spacing="12">
+                        <VBox spacing="6" styleClass="panel-formulario">
+                            <Label text="Placa:" styleClass="etiqueta-campo"/>
+                            <TextField fx:id="txtPlacaSalida" promptText="ABC123" prefWidth="180" styleClass="campo-texto"/>
+                        </VBox>
+                        <VBox spacing="6" styleClass="panel-formulario">
+                            <Label text="Descuento manual (0.0 - 1.0):" styleClass="etiqueta-campo"/>
+                            <TextField fx:id="txtDescuentoManual" promptText="0.0" prefWidth="180" styleClass="campo-texto"/>
+                        </VBox>
+                    </HBox>
+                    <Button text="Registrar Salida" onAction="#onRegistrarSalidaClick" styleClass="boton-secundario"/>
+                    <Label fx:id="lblResultadoSalida" styleClass="etiqueta-info" wrapText="true"/>
+                </VBox>
+            </Tab>
+            <Tab text="Vehículos Internos">
+                <VBox spacing="12" styleClass="panel-contenido">
+                    <Button text="Actualizar consulta" onAction="#onConsultarInternosClick" styleClass="boton-primario"/>
+                    <ListView fx:id="lstVehiculosInternos" VBox.vgrow="ALWAYS" styleClass="lista-estilo"/>
+                </VBox>
+            </Tab>
+            <Tab text="Espacios">
+                <VBox spacing="12" styleClass="panel-contenido">
+                    <Button text="Consultar resumen y detalle" onAction="#onConsultarEspaciosClick" styleClass="boton-primario"/>
+                    <Label fx:id="lblResumenEspacios" styleClass="etiqueta-info" wrapText="true"/>
+                    <ListView fx:id="lstCeldasLibres" VBox.vgrow="ALWAYS" styleClass="lista-estilo"/>
+                </VBox>
+            </Tab>
+            <Tab text="Reportes">
+                <VBox spacing="12" styleClass="panel-contenido">
+                    <HBox spacing="12" alignment="CENTER_LEFT">
+                        <Label text="Horas límite para alerta:" styleClass="etiqueta-campo"/>
+                        <TextField fx:id="txtHorasLimite" promptText="4" prefWidth="80" styleClass="campo-texto" text="4"/>
+                        <Button text="Generar reporte del día" onAction="#onGenerarReporteClick" styleClass="boton-secundario"/>
+                    </HBox>
+                    <TextArea fx:id="txtReporte" editable="false" VBox.vgrow="ALWAYS" styleClass="area-reporte"/>
+                </VBox>
+            </Tab>
+        </TabPane>
+    </center>
+</BorderPane>

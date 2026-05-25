@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="uniquindio.edu.co.parkuq.viewcontroller.AdminViewController"
+            styleClass="fondo-app"
+            stylesheets="@parkuq.css"
+            prefWidth="820" prefHeight="620">
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="12" styleClass="barra-admin">
+            <Label text="ParkUq — Panel del Administrador" styleClass="titulo-barra"/>
+            <Pane HBox.hgrow="ALWAYS"/>
+            <Button text="Cerrar sesión" onAction="#onCerrarSesionClick" styleClass="boton-barra"/>
+        </HBox>
+    </top>
+    <center>
+        <TabPane tabClosingPolicy="UNAVAILABLE">
+            <Tab text="Gestión de Espacios">
+                <HBox spacing="16" styleClass="panel-contenido">
+                    <VBox spacing="8" prefWidth="300" styleClass="panel-formulario">
+                        <Label text="CRUD de Espacios" styleClass="titulo-seccion"/>
+                        <Label text="Código:" styleClass="etiqueta-campo"/>
+                        <TextField fx:id="txtCodigoEspacio" styleClass="campo-texto"/>
+                        <Label text="Tipo vehículo:" styleClass="etiqueta-campo"/>
+                        <ComboBox fx:id="cmbTipoEspacio" styleClass="combo-estilo"/>
+                        <Label text="Estado:" styleClass="etiqueta-campo"/>
+                        <ComboBox fx:id="cmbEstadoEspacio" styleClass="combo-estilo"/>
+                        <Label text="Ubicación:" styleClass="etiqueta-campo"/>
+                        <TextField fx:id="txtUbicacionEspacio" styleClass="campo-texto"/>
+                        <HBox spacing="8">
+                            <Button text="Crear" onAction="#onCrearEspacioClick" styleClass="boton-primario"/>
+                            <Button text="Actualizar" onAction="#onActualizarEspacioClick" styleClass="boton-secundario"/>
+                            <Button text="Eliminar" onAction="#onEliminarEspacioClick" styleClass="boton-peligro"/>
+                        </HBox>
+                    </VBox>
+                    <ListView fx:id="lstEspacios" HBox.hgrow="ALWAYS" styleClass="lista-estilo"/>
+                </HBox>
+            </Tab>
+            <Tab text="Configuración de Tarifas">
+                <HBox spacing="16" styleClass="panel-contenido">
+                    <VBox spacing="8" prefWidth="300" styleClass="panel-formulario">
+                        <Label text="Tarifas por hora" styleClass="titulo-seccion"/>
+                        <Label text="Tipo vehículo:" styleClass="etiqueta-campo"/>
+                        <ComboBox fx:id="cmbTipoTarifa" styleClass="combo-estilo"/>
+                        <Label text="Valor por hora ($):" styleClass="etiqueta-campo"/>
+                        <TextField fx:id="txtValorTarifa" styleClass="campo-texto"/>
+                        <Label text="Descuento tarifa (0.0 - 1.0):" styleClass="etiqueta-campo"/>
+                        <TextField fx:id="txtDescuentoTarifa" promptText="0.0" styleClass="campo-texto"/>
+                        <Button text="Guardar tarifa" onAction="#onGuardarTarifaClick" styleClass="boton-primario"/>
+                    </VBox>
+                    <ListView fx:id="lstTarifas" HBox.hgrow="ALWAYS" styleClass="lista-estilo"/>
+                </HBox>
+            </Tab>
+            <Tab text="Gestión de Usuarios">
+                <HBox spacing="16" styleClass="panel-contenido">
+                    <VBox spacing="8" prefWidth="300" styleClass="panel-formulario">
+                        <Label text="CRUD de Usuarios" styleClass="titulo-seccion"/>
+                        <Label text="Nombre:" styleClass="etiqueta-campo"/>
+                        <TextField fx:id="txtNombreUsuario" styleClass="campo-texto"/>
+                        <Label text="Identificación:" styleClass="etiqueta-campo"/>
+                        <TextField fx:id="txtIdUsuario" styleClass="campo-texto"/>
+                        <Label text="Tipo:" styleClass="etiqueta-campo"/>
+                        <ComboBox fx:id="cmbTipoUsuario" styleClass="combo-estilo"/>
+                        <HBox spacing="8">
+                            <Button text="Crear" onAction="#onCrearUsuarioClick" styleClass="boton-primario"/>
+                            <Button text="Actualizar" onAction="#onActualizarUsuarioClick" styleClass="boton-secundario"/>
+                            <Button text="Eliminar" onAction="#onEliminarUsuarioClick" styleClass="boton-peligro"/>
+                        </HBox>
+                    </VBox>
+                    <ListView fx:id="lstUsuarios" HBox.hgrow="ALWAYS" styleClass="lista-estilo"/>
+                </HBox>
+            </Tab>
+        </TabPane>
+    </center>
+</BorderPane>
